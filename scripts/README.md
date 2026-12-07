@@ -34,6 +34,6 @@ CLASSPATH=/data/local/tmp/setenabled.dex \
 
 ## 已知坑
 
-- **机位 B 上 `<system-iot-01>` 不能停用**：停用后开机弹 `Application Error`（`No such service ...ICJobService`），已从清单里排除。
+- **机位 B 上有 1 个系统 IoT 组件不能停用**：停用后开机弹 `Application Error`，已从清单里排除。
 - **`pm grant` 不可用**：装 APK 时用 `adb install -g` 一次性授予 CAMERA / RECORD_AUDIO。
 - **首次上电需点一次「桌面」+「校准」**：否则不提醒（故意设计，避免错误基线）。

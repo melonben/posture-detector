@@ -463,14 +463,14 @@ cc.mocn.threedpedia              com.ktcp.aiagent
 **阶段 2：系统外围模块**
 
 ```
-<vendor-app>vendor.cook        <vendor-app>vendor.infoplanet
+<vendor-app>vendor.cook        <启动器-外围-02>
 <vendor-app>vendor.browser     <vendor-app>vendor.albums
 <vendor-app>vendor.guide       <vendor-app-vendor.aihuman
 <vendor-app-vendor.waft               <vendor-app-vendor.cloudapp
 <vendor-app-vendor.widget.gallery     <vendor-app>vendor.aicare
 <vendor-app>ar.monitor        <vendor-app>vendor.rtc
-<vendor-app>vendor.iot         <vendor-app>vendor.osupdate
-<system-net-test>          <third-party-device-01>
+<vendor-app>vendor.iot         <系统-升级-01>
+<系统-网络测试-2>          <third-party-device-01>
 ```
 
 **阶段 3：语音助手主体（你已允许；最后做，确认 P2 跑通）**

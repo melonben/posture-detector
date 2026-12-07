@@ -21,8 +21,8 @@
    - 系统外围：market、webapps、cook、albums、guide、aicare、rtc、screensaver、osupdate；
    - 视觉相关：`ar.face`、`ar.fireeye2`、`ar.monitor`；
    - 其它：`alira.info`、`linkvisual`、`emode`、蓝牙。
-4. **保留**：`systemui`、`settings`、`packageinstaller`、`providers.*`、`webview`、输入法、`shell`、`externalstorage`、MTK 基础服务、`com.customos*`、`<device-id-serviceuuid`。
-5. **特别注意**：`<system-iot-01>` 不要停用——停用后开机报 `No such service ComponentName{<system-iot-01>/...ICJobService}`，黑屏弹“Application Error”。已重新启用。
+4. **保留**：`systemui`、`settings`、`packageinstaller`、`providers.*`、`webview`、输入法、`shell`、`externalstorage`、MTK 基础服务、系统框架类包与设备标识服务。
+5. **特别注意**：有一个系统 IoT 组件（`com.<厂商>.ic`，见清单备注）**不要停用**——停用后开机报 `No such service ComponentName{...ICJobService}`，黑屏弹 “Application Error”。已重新启用。
 6. 系统设置：`screen_off_timeout=15000`、`stay_on_while_plugged_in=0`、关动画/锁屏、Wi-Fi/蓝牙关闭、`deviceidle` 白名单。
 
 ## 验证

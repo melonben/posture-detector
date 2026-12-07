@@ -69,7 +69,7 @@ adb logcat -d -s PostureCam:* | grep -E "camera opened|preview published|UNCALIB
   adb shell cmd package resolve-activity -a android.intent.action.MAIN -c android.intent.category.HOME | grep name=
   # 期望 name=com.duoduo.posturecam.MainActivity
   ```
-- **坑**：`<system-iot-01>` 在 S1L 上**不能停用**（开机弹 Application Error），已在清单外。
+- **坑**：机位 B 上某个系统 IoT 组件（`<system-iot-01>`）**不能停用**（开机弹 Application Error），已从清单剔除。
 
 ### T5 · 重启验证
 
@@ -117,7 +117,7 @@ adb reboot
 |---|---|---|
 | `pm grant` / `pm disable-user` 报 `unknown command` | ROM 裁剪了 pm | 用 `scripts/set_enabled.sh`（走 `IPackageManager`） |
 | 安装报 `signatures do not match` | 换过签名密钥 | `adb uninstall com.duoduo.posturecam` 后重装 |
-| 开机黑屏/`Application Error: <system-iot-01>` | 停用了 ic | `./scripts/set_enabled.sh 0 <system-iot-01>` |
+| 开机黑屏/`Application Error` | 误停了关键系统组件 | 按弹窗里的包名 `./scripts/set_enabled.sh 0 <包名>` 恢复 |
 | 屏幕常亮 | 旧版遗留 `KEEP_SCREEN_ON` | 用本仓库最新 APK（v1.36+） |
 | 提醒没声音 | 系统媒体流被静音 | 新版启动时自动解除静音并把音量设 70%，看日志 `music muted after=false` |
 | 一直“未校准” | 没点「校准」或基线不合格 | 看屏幕提示；基线要求 `θ头≤35° θ低头≤35° h桌≥0.10` |

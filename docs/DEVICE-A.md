@@ -6,9 +6,9 @@
 2. **停用 42 个包**（`scripts/disabled_after.txt`）：
    - 第三方视频/教育/游戏：芒果、爱奇艺、B 站、抖音、优酷、学而思、作业帮等 18 个；
    - 系统外围：浏览器、相册、菜谱、信息星球、游戏中心、相机、RTC、IoT、导览、屏保等；
-   - 语音助手主体：`smartapp`、`alivendor.ags`、`intermediary`、原生 Launcher；
+   - 语音助手与启动器主体（3 个包 + 原生 Launcher，清单见文件）；
    - 工具/统计：`osupdate`、`networktestsdk`、`emode`、`alira.info`、`linkvisual` 等。
-3. **保留系统必需**：`systemui`、`settings`、`packageinstaller`、`providers.*`、`webview`、`inputmethod`、`shell`、`externalstorage`、`mtp`、MTK 基础服务、`com.customos*`、`<device-id-serviceuuid`。
+3. **保留系统必需**：`systemui`、`settings`、`packageinstaller`、`providers.*`、`webview`、`inputmethod`、`shell`、`externalstorage`、`mtp`、MTK 基础服务、系统框架类包与设备标识服务。
 4. **关闭蓝牙**；Wi-Fi 是否关闭见下。
 5. 关闭动画、锁屏；加入 `deviceidle` 白名单；停用 OTA（`osupdate`）。
 
