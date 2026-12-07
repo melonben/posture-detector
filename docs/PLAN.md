@@ -534,7 +534,7 @@ adb shell settings put global stay_on_while_plugged_in 0
 
 - **默认桌面**：`com.duoduo.posturecam/.MainActivity` 声明 `HOME`；停用原生 Launcher 和 `smartapp` 的 `BootHomeActivity` 后，按 Home / 重启都直接进入坐姿检测。
 - **停用 42 个包**：第三方视频/教育/游戏 18 个；系统外围（浏览器/相册/菜谱/信息星球/游戏中心/相机/RTC/IoT/屏保等）；语音助手主体（`smartapp`、`ags`、`intermediary`、原生 Launcher）；`osupdate`、`networktestsdk`、`emode`、`linkvisual` 等。
-- **保留**：`systemui`、`settings`、`packageinstaller`、`providers.*`、`webview`、输入法、`shell`、`externalstorage`、MTK 基础服务、`com.customos*`、`<device-id-serviceuuid`。
+- **保留**：`systemui`、`settings`、`packageinstaller`、`providers.*`、`webview`、输入法、`shell`、`externalstorage`、MTK 基础服务、系统框架类包与设备标识服务。
 - **系统设置**：关 Wi-Fi/蓝牙、关动画、关锁屏、`deviceidle` 白名单、停 OTA。
 - **验证**：重启两次均直接进入 App；相机 3.3–3.7 fps；Settings 仍可打开，按 Home 回到 App；可用内存约 640 MB。
 - **回滚**：`./scripts/restore_device.sh` + `adb reboot`；不卸载系统应用、不改系统分区。

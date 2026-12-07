@@ -58,5 +58,3 @@ com.mediatek.thermalmanager
 com.xueersi.ott.tmallyxdp
 com.youku.iot
 com.youkuchild.android
-com.customos
-com.customos.tv.provision
