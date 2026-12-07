@@ -1,0 +1,20 @@
+# 构建产物
+device/app/build/
+device/tools/build/
+device/app/*.apk
+device/app/*.apk.idsig
+device/app/keys/
+# 孩子录音：隐私，不入库（见 assets/audio/README.md）
+device/app/assets/audio/kid.wav
+device/bench/
+
+# 设备抓下来的调试/样本（含孩子画面，切勿提交）
+samples/
+samples_*/
+*.log
+
+# 逆向分析原始材料（体积大、含设备固件二进制）
+vendor_analysis/
+
+# macOS
+.DS_Store

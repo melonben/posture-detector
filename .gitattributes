@@ -1,0 +1,7 @@
+# 中文文件名正常显示
+* text=auto
+*.md text working-tree-encoding=UTF-8
+*.pdf binary
+*.png binary
+*.wav binary
+*.tflite binary
