@@ -69,7 +69,7 @@ adb logcat -d -s PostureCam:* | grep -E "camera opened|preview published|UNCALIB
   adb shell cmd package resolve-activity -a android.intent.action.MAIN -c android.intent.category.HOME | grep name=
   # 期望 name=com.duoduo.posturecam.MainActivity
   ```
-- **坑**：机位 B 上某个系统 IoT 组件（`<system-iot-01>`）**不能停用**（开机弹 Application Error），已从清单剔除。
+- **坑**：机位 B 上某个系统 IoT 组件（`<系统-IoT-01>`）**不能停用**（开机弹 Application Error），已从清单剔除。
 
 ### T5 · 重启验证
 

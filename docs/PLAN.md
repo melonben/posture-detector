@@ -451,37 +451,37 @@ adb shell am start -n com.duoduo.posturecam/.MainActivity
 ```
 com.mgtv.tv                      com.qiyi.video.speaker
 tv.danmaku.bili                  com.ss.android.ugc.aweme
-com.youku.iot                    <third-party-video-01>
+com.youku.iot                    <第三方-视频-01>
 com.youkuchild.android           cn.cmvideo.car.play
 cn.cibnpadkid.guttv.edu          com.honyar.smartpad
 com.xueersi.ott.tmallyxdp        com.zjx.learnbetter
 cc.mocn.threedpedia              com.ktcp.aiagent
-<vendor-app>game.center   <vendor-app>
-<vendor-info>                   <device-id-serviceiotx.linkvisual
+<厂商应用>   <厂商应用>
+<厂商应用>                   <设备标识服务>
 ```
 
 **阶段 2：系统外围模块**
 
 ```
-<vendor-app>vendor.cook        <启动器-外围-02>
-<vendor-app>vendor.browser     <vendor-app>vendor.albums
-<vendor-app>vendor.guide       <vendor-app-vendor.aihuman
-<vendor-app-vendor.waft               <vendor-app-vendor.cloudapp
-<vendor-app-vendor.widget.gallery     <vendor-app>vendor.aicare
-<vendor-app>ar.monitor        <vendor-app>vendor.rtc
-<vendor-app>vendor.iot         <系统-升级-01>
-<系统-网络测试-2>          <third-party-device-01>
+<厂商应用>        <启动器-外围-02>
+<厂商应用>     <厂商应用>
+<厂商应用>       <厂商应用>
+<厂商应用>               <厂商应用>
+<厂商应用>     <厂商应用>
+<厂商应用>        <厂商应用>
+<厂商应用>         <系统-升级-01>
+<系统-网络测试-2>          <第三方-设备模式-01>
 ```
 
 **阶段 3：语音助手主体（你已允许；最后做，确认 P2 跑通）**
 
 ```
-<vendor-app>vendor.smartapp    <system-assistant-01>
-<vendor-app>vendor.screensaver <vendor-app>vendor.intermediary
-<vendor-app>vendor.camera
+<厂商应用>    <系统-助手服务-01>
+<厂商应用> <厂商应用>
+<厂商应用>
 ```
 
-> 建议保留 `<vendor-app>vendor.children`（桌面）：停桌面收益小、风险大；我们的 App 是前台常驻。
+> 建议保留 `<厂商应用>`（桌面）：停桌面收益小、风险大；我们的 App 是前台常驻。
 > 如果停 `smartapp` 后桌面反复崩溃：A）回滚 smartapp；B）让自建 App 声明 `HOME` 并停用 `children`（二选一）。
 
 ### 8.3 命令与回滚

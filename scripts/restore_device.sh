@@ -7,10 +7,10 @@ HERE="$(cd "$(dirname "$0")/.." && pwd)"
 MODEL="${1:-s3}"
 if [ "$MODEL" = "s1l" ] || [ "$MODEL" = "S1L" ]; then
   LIST="$HERE/scripts/s1l_disabled_after.txt"
-  HOME_COMP="<vendor-app>vendor.smartapp/<vendor-app>vendor.launcher.activity.HomeActivity"
+  HOME_COMP="<厂商应用>/<厂商应用>HomeActivity"
 else
   LIST="$HERE/scripts/disabled_list.txt"
-  HOME_COMP="<vendor-app>vendor.children/<vendor-app>vendor.launcher.activity.AdultHomeActivity"
+  HOME_COMP="<厂商应用>/<厂商应用>AdultHomeActivity"
 fi
 
 DISABLE_LIST="$LIST" bash "$HERE/scripts/set_enabled.sh" 0
