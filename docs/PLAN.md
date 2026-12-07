@@ -502,7 +502,7 @@ adb shell settings put system screen_off_timeout 15000
 adb shell settings put global stay_on_while_plugged_in 0
 ```
 
-- 路由器给 `<device-lan-ip>` 做静态绑定（仅开发期需要）。
+- 路由器给设备做 DHCP 静态绑定（仅开发期需要，地址写在你的私人笔记里，不入库）。
 - 记录系统版本，停用 `osupdate` 防 OTA 覆盖。
 - 温控：`/sys/class/thermal/thermal_zone*/temp` 采样；> 70 °C 降为 1 线程/2 fps。
 
