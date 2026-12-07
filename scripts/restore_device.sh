@@ -7,10 +7,10 @@ HERE="$(cd "$(dirname "$0")/.." && pwd)"
 MODEL="${1:-s3}"
 if [ "$MODEL" = "s1l" ] || [ "$MODEL" = "S1L" ]; then
   LIST="$HERE/scripts/s1l_disabled_after.txt"
-  HOME_COMP="<厂商应用>/<厂商应用>HomeActivity"
+  HOME_COMP="${SYSTEM_HOME:-}"   # 可选：系统桌面组件（留空则不改桌面）
 else
   LIST="$HERE/scripts/disabled_list.txt"
-  HOME_COMP="<厂商应用>/<厂商应用>AdultHomeActivity"
+  HOME_COMP="${SYSTEM_HOME:-}"
 fi
 
 DISABLE_LIST="$LIST" bash "$HERE/scripts/set_enabled.sh" 0
@@ -19,6 +19,6 @@ while read -r p; do
   adb shell cmd package unsuspend --user 0 "$p" >/dev/null 2>&1 || true
 done < "$LIST"
 
-adb shell cmd package set-home-activity "$HOME_COMP" || true
+[ -n "$HOME_COMP" ] && adb shell cmd package set-home-activity "$HOME_COMP" || true
 adb shell input keyevent KEYCODE_HOME || true
 echo "恢复完成，建议重启：adb reboot"

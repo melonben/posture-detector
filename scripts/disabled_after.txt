@@ -1,33 +1,7 @@
+# 已确认可停用的第三方应用（可直接执行）
 cc.mocn.threedpedia
 cn.cibnpadkid.guttv.edu
 cn.cmvideo.car.play
-<第三方-设备模式-01>
-<第三方-视频-01>
-<厂商应用>
-<厂商应用>
-<厂商应用>
-<厂商应用>
-<厂商应用>
-<厂商应用>
-<厂商应用>
-<厂商应用>
-<厂商应用>
-<厂商应用>
-<厂商应用>
-<厂商应用>
-<厂商应用>
-<厂商应用>
-<厂商应用>
-<厂商应用>
-<厂商应用>
-<厂商应用>
-<厂商应用>
-<厂商应用>
-<系统-助手服务-01>
-<系统-网络测试-02>
-<厂商应用>
-<厂商应用>
-<设备标识服务>
 com.android.bluetooth
 com.android.bluetoothmidiservice
 com.honyar.smartpad
@@ -40,3 +14,6 @@ com.youku.iot
 com.youkuchild.android
 com.zjx.learnbetter
 tv.danmaku.bili
+#
+# 系统/厂商应用已隐去：执行前在设备上 `adb shell pm list packages`，
+# 按“非系统必需”原则自己补全，再追加到本文件。

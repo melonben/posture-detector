@@ -10,10 +10,10 @@ MODEL="${1:-s3}"
 
 if [ "$MODEL" = "s1l" ]; then
   LIST="$HERE/scripts/s1l_disabled_after.txt"
-  HOME_COMP="<厂商应用>/<厂商应用>HomeActivity"
+  HOME_COMP="${SYSTEM_HOME:-}"   # 可选：系统桌面组件（留空则不改桌面）
 else
   LIST="$HERE/scripts/disabled_list.txt"
-  HOME_COMP="<厂商应用>/<厂商应用>AdultHomeActivity"
+  HOME_COMP="${SYSTEM_HOME:-}"
 fi
 
 echo "== [1/5] 停用应用（清单：$LIST）=="
@@ -44,6 +44,6 @@ echo "== [5/5] 关闭蓝牙/Wi-Fi（坐姿检测离线运行）=="
 adb shell svc bluetooth disable || true
 adb shell svc wifi disable || true
 
-echo "== 完成。原生桌面：$HOME_COMP =="
+echo "== 完成。系统桌面：${HOME_COMP:-（未改，由 App 声明 HOME 接管）} =="
 echo "== 恢复：scripts/restore_device.sh $MODEL =="
 adb shell input keyevent KEYCODE_HOME || true

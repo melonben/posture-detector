@@ -102,6 +102,14 @@ sleep 60 && adb shell 'dumpsys window | grep mCurrentFocus'
 ```
 - 校验：`samples/*/samples/index.csv` 存在，`good/` 有 jpg，`bad/` 有 `bad_<序号>_<时间>.jpg`。
 
+### T7.5 · 关于桌面与系统应用
+
+- 停用清单 `scripts/disabled_list.txt` 只列了**已确认可停用的第三方应用**；系统/厂商应用已隐去，需要时在设备上 `adb shell pm list packages` 自行补充。
+- 系统桌面组件默认**不改**：App 自己声明了 `HOME`，安装后按 Home / 重启会直接进入坐姿检测。若想连系统桌面一起停用，执行时尚可设置环境变量：
+  ```bash
+  SYSTEM_HOME=<系统桌面组件>/<Activity> ./scripts/slim_device.sh
+  ```
+
 ### T8（可选）· 回滚
 
 ```bash
