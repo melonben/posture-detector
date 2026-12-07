@@ -1,5 +1,7 @@
 
 
+[![Repo](https://img.shields.io/badge/GitHub-melonben%2Fposture-detector-blue?logo=github)](https://github.com/melonben/posture-detector)
+
 ---
 
 ## 开发过程（可选阅读）
