@@ -15,6 +15,7 @@ samples_*/
 
 # 逆向分析原始材料（体积大、含设备固件二进制）
 vendor_analysis/
+analysis_dump/
 
 # macOS
 .DS_Store
