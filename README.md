@@ -121,12 +121,14 @@ adb reboot
 | [`scripts/README.md`](scripts/README.md) | 脚本说明与“为什么不用 pm disable-user” |
 | [`AI_GUIDE.md`](AI_GUIDE.md) | 给 AI 助手的分步执行清单与故障排查 |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | 从 v1.0 到 v1.36 的版本变更（每一步为什么改） |
+| [`docs/COMPLY.md`](docs/COMPLY.md) | 合规与免责：与厂商无关、可回滚改动、隐私与儿童拍摄告知 |
 
 > 这段改造是从“能不能在这台 1 GB 的 MT8167 上跑姿态模型”一路试出来的：先跑通 MoveNet（221 ms/帧），
 > 再解决侧位摆位、桌面线标定、误报抑制、屏幕与提醒节奏，最后收敛到现在这套可回滚的方案。
 
 ---
 
-## License
+## License 与合规
 
-仅供个人家庭使用。设备厂商、操作系统与本项目无关；本仓库只包含自研 APK 与脚本，请勿用于商业分发或转售设备改造服务。
+MIT License（见 [`LICENSE`](LICENSE)）。本项目与任何设备厂商无关，仅供个人家庭自用；
+改造前请阅读 [`docs/COMPLY.md`](docs/COMPLY.md)（可回滚改动、隐私、儿童拍摄告知）。
