@@ -2,7 +2,7 @@
 
 [![Repo](https://img.shields.io/badge/GitHub-melonben%2Fposture-detector-blue?logo=github)](https://github.com/melonben/posture-detector)
 
-把 **智能音箱 S3 / S1L**（Android 8.1 / MT8167 / 1 GB / root）改造成一台**只跑儿童坐姿检测**的终端：
+把一台 **闲置的带屏智能音箱**（Android 8.1 / MT8167 / 1 GB / root）改造成**只跑儿童坐姿检测**的终端：
 前置摄像头侧位拍摄孩子 → 端侧跑 MoveNet → 头/肩/耳/鼻关键点 → 角度与“头-桌面/头-手臂”规则 → 用**孩子自己的录音**提醒。**全程离线，不联网、不上云。**
 
 ![端侧架构](assets/architecture_ondevice.png)
@@ -25,14 +25,14 @@
 |---|---|
 | 端侧推理（MoveNet Lightning，192×192） | 221 ms / 帧，整机 **3 fps** |
 | 检测项 | 头前倾、低头、头贴桌面、头贴近手臂（趴桌）、离座、久坐 |
-| 摆位 | 书桌左侧、侧位约 **一臂（0.7 m）**，屏幕实时预览 480×360 + 骨架 |
+| 摆位 | **同一张书桌**，设备在右侧前角、镜头**侧前方 45°**、距离**一臂（0.6–0.8 m）**；屏幕实时预览 480×360 + 骨架 |
 | 校准 | 桌面线两点标定 + 坐正 24 帧中位数（3 s 倒计时） |
 | 提醒 | 首次持续不良 **5 s** → 提醒；之后**每 20 s** 一次；播放孩子录音 |
 | 屏幕 | 人新出现亮 **15 s** 后自然熄屏；**提醒时不亮屏**；无人 1 fps 找人 |
 | 误报抑制 | 骨骼大小/位置过滤、连续 9 帧、人声门控、安静模式 5 s + 骨骼 ≥0.8× 基线 |
 | 样本采集 | 良好每 60 s 一张；不良按提醒连拍 3 张；`index.csv` 便于标注 |
 | 语音 | 使用**孩子本人的录音**（仓库不含，见 [`assets/audio/README.md`](device/app/assets/audio/README.md)，缺失时用合成音兜底） |
-| 设备改造 | 默认桌面 = 坐姿检测；停用 42（S3）/ 23（S1L）个应用；Wi-Fi/蓝牙关闭 |
+| 设备改造 | 默认桌面 = 坐姿检测；停用 42（机位 A）/ 23（机位 B）个应用；Wi-Fi/蓝牙关闭 |
 
 ![摆位](assets/placement.png)
 
@@ -72,8 +72,8 @@ adb reboot
 ├── AI_GUIDE.md                ← 给 AI 助手的执行手册（任务清单 + 校验 + 回滚）
 ├── docs/
 │   ├── PLAN.md / PLAN.pdf     ← 完整方案（架构、算法、阈值、排期、风险、实测）
-│   ├── DEVICE-S3.md           ← S3 实际做什么、坑在哪
-│   ├── DEVICE-S1L.md          ← S1L 实际做什么、坑在哪
+│   ├── DEVICE-A.md            ← 机位 A 实际做什么、坑在哪
+│   ├── DEVICE-B.md            ← 机位 B 实际做什么、坑在哪
 │   └── CHANGELOG.md           ← v1.0 → v1.36 的每一步变更
 ├── device/
 │   ├── setup_env.sh           ← JDK / SDK / TFLite / 模型 一键准备
@@ -101,7 +101,8 @@ adb reboot
 
 ## 已知限制
 
-- 侧位看不见髋部时，“背塌但头抬着”无法识别，只能靠头前倾/离桌/臂距间接反映。
+- 45° 斜侧而非纯侧位，夹角精度会被透视压缩削弱，判定以位置类指标（前移/下沉/离桌/臂距）为主。
+- 看不见髋部时，“背塌但头抬着”无法识别，只能靠头前倾/离桌/臂距间接反映。
 - 孩子趴得极低时关键点会丢，3 fps 下有 1–3 帧“未检测到人”，已做 12 s 容忍。
 - 前置摄像头为定焦，机位移动后必须重新标定桌面线 + 校准。
 - 目前阈值是实机调出来的，**再标一批样本后可继续优化**（见“样本采集”）。
@@ -115,8 +116,8 @@ adb reboot
 | 文档 | 内容 |
 |---|---|
 | [`docs/PLAN.md`](docs/PLAN.md) / [PDF](docs/PLAN.pdf) | 完整技术方案：设备实测、端侧架构、摆位、算法与阈值、瘦身清单、排期与风险 |
-| [`docs/DEVICE-S3.md`](docs/DEVICE-S3.md) | S3 实际停用 42 个包的记录与验证 |
-| [`docs/DEVICE-S1L.md`](docs/DEVICE-S1L.md) | S1L 实际停用 23 个包，以及 `<system-iot-01>` 的坑 |
+| [`docs/DEVICE-A.md`](docs/DEVICE-A.md) | 机位 A 实际停用 42 个包的记录与验证 |
+| [`docs/DEVICE-B.md`](docs/DEVICE-B.md) | 机位 B 实际停用 23 个包，以及一个系统组件不能停用的坑 |
 | [`scripts/README.md`](scripts/README.md) | 脚本说明与“为什么不用 pm disable-user” |
 | [`AI_GUIDE.md`](AI_GUIDE.md) | 给 AI 助手的分步执行清单与故障排查 |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | 从 v1.0 到 v1.36 的版本变更（每一步为什么改） |
@@ -128,4 +129,4 @@ adb reboot
 
 ## License
 
-仅供个人家庭使用。智能音箱/CustomOS 及其固件归原厂所有；本仓库只包含自研 APK 与脚本，请勿用于商业分发。
+仅供个人家庭使用。设备厂商、操作系统与本项目无关；本仓库只包含自研 APK 与脚本，请勿用于商业分发或转售设备改造服务。

@@ -1,7 +1,7 @@
 #!/bin/bash
 # 一键瘦身 + 默认桌面 + 屏幕/网络设置
-#   ./scripts/slim_device.sh            # DEVICE_A（旧机）
-#   ./scripts/slim_device.sh s1l        # DEVICE_B（新机）
+#   ./scripts/slim_device.sh            # 机位 A（旧机）
+#   ./scripts/slim_device.sh s1l        # 机位 B（新机）
 set -e
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$HERE"

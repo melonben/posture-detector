@@ -14,13 +14,13 @@
 脚本通过 `adb` 与设备通讯，不依赖具体机器名；型号不同只需换清单：
 
 ```
-scripts/disabled_list.txt          ← S3（DEVICE_A）停用清单
-scripts/s1l_disabled_after.txt     ← S1L（DEVICE_B）停用清单
+scripts/disabled_list.txt          ← 机位 A 停用清单
+scripts/s1l_disabled_after.txt     ← 机位 B 停用清单
 ```
 
 ## 为什么不用 `pm disable-user`
 
-这两台 CustomOS 的 `/system/bin/pm` 被裁剪，`pm disable-user` / `pm grant` 会报 `unknown command`。
+这两台设备的系统镜像把 `/system/bin/pm` 裁剪了，`pm disable-user` / `pm grant` 会报 `unknown command`。
 脚本改用 `app_process` 直接调用 `IPackageManager.setApplicationEnabledSetting`（root shell），
 效果与 `pm disable-user` 相同：
 
@@ -34,6 +34,6 @@ CLASSPATH=/data/local/tmp/setenabled.dex \
 
 ## 已知坑
 
-- **S1L 上 `<system-iot-01>` 不能停用**：停用后开机弹 `Application Error`（`No such service ...ICJobService`），已从清单里排除。
+- **机位 B 上 `<system-iot-01>` 不能停用**：停用后开机弹 `Application Error`（`No such service ...ICJobService`），已从清单里排除。
 - **`pm grant` 不可用**：装 APK 时用 `adb install -g` 一次性授予 CAMERA / RECORD_AUDIO。
 - **首次上电需点一次「桌面」+「校准」**：否则不提醒（故意设计，避免错误基线）。

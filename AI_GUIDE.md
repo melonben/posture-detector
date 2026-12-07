@@ -1,7 +1,7 @@
 # AI_GUIDE — 给 AI 编码助手的执行手册
 
 > 面向 DeepSeek Harness / WorkBuddy / Cursor / Claude Code 等任意能执行 shell 的助手。
-> 目标：**拉下仓库后，按顺序执行任务，把这台智能音箱变成“只跑坐姿检测”的终端**，全程不需要人工读代码。
+> 目标：**拉下仓库后，按顺序执行任务，把这台带屏智能音箱变成“只跑坐姿检测”的终端**，全程不需要人工读代码。
 
 ---
 
@@ -11,14 +11,14 @@
 pwd && ls                      # 必须在仓库根目录
 adb devices -l                  # 应看到一台 device（USB 调试已开）
 adb shell 'id'                  # 期望 uid=0(root)
-adb shell 'getprop ro.product.model'   # DEVICE_A 或 DEVICE_B
+adb shell 'getprop ro.product.model'   # 记录型号，用于选清单
 ```
 
 | 检查 | 期望 | 不满足时 |
 |---|---|---|
 | `adb devices` 有设备 | 一行 `device` | 让用户开 USB 调试、换线；**不要**继续改设备 |
 | `adb shell id` | `uid=0(root)` | 说明设备未 root，改造会失败；请用户确认 |
-| `ro.product.model` | `DEVICE_A` / `DEVICE_B` | 其他机型：脚本清单需新增，先只装 APK 试用 |
+| 机型 | 已在 2 台设备验证 | 其它机型：复制一份停用清单再跑，先只装 APK 试用 |
 
 **安全红线**
 
@@ -59,8 +59,8 @@ adb logcat -d -s PostureCam:* | grep -E "camera opened|preview published|UNCALIB
 ### T4 · 设备瘦身（停用其他应用）
 
 ```bash
-./scripts/slim_device.sh          # DEVICE_A
-./scripts/slim_device.sh s1l      # DEVICE_B
+./scripts/slim_device.sh          # 机位 A
+./scripts/slim_device.sh s1l      # 机位 B
 ```
 - 脚本内容：停用清单内的包 → 设默认桌面 → 关屏超时/动画/锁屏 → 关蓝牙/Wi-Fi → 回到桌面。
 - 校验：
@@ -86,7 +86,7 @@ sleep 60 && adb shell 'dumpsys window | grep mCurrentFocus'
 
 > 这一步需要家长/用户在设备前操作，助手不能代替。
 
-1. 设备摆在书桌侧面、距孩子约 **一臂（0.7 m）**，镜头能看到耳、肩、鼻和桌面边缘；
+1. 设备放在孩子使用的**同一张书桌上（右侧前角）**，镜头朝向孩子**侧前方约 45°**，距离约 **一臂（0.6–0.8 m）**，画面能看到耳、肩、鼻和桌面边缘；
 2. 点底部 **「桌面」**，在画面里的桌面边缘点两个点（绿虚线出现）；
 3. 让孩子坐正，点 **「校准」**，等待 3 s 倒计时 + 约 7 s，看到 100%；
 4. 校验：
@@ -145,5 +145,5 @@ adb reboot
 ## 4. 参考
 
 - 完整方案：[`docs/PLAN.md`](docs/PLAN.md)（架构、算法、阈值、排期、风险、实测数据）
-- 两台设备实际改动：[`docs/DEVICE-S3.md`](docs/DEVICE-S3.md) / [`docs/DEVICE-S1L.md`](docs/DEVICE-S1L.md)
+- 两台设备实际改动：[`docs/DEVICE-A.md`](docs/DEVICE-A.md) / [`docs/DEVICE-B.md`](docs/DEVICE-B.md)
 - 脚本说明：[`scripts/README.md`](scripts/README.md)
