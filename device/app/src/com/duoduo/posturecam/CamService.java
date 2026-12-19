@@ -53,6 +53,7 @@ public class CamService extends Service implements Camera.PreviewCallback {
     private PoseEngine engine;
     private PostureAnalyzer analyzer;
     private AudioPlayer audio;
+    private EmotionDetector emotion;
     private SampleSaver samples;
     private VoiceDetector voice;
     private long lastVoiceStart = 0;
@@ -128,6 +129,7 @@ public class CamService extends Service implements Camera.PreviewCallback {
         analyzer = new PostureAnalyzer(this);
         PreviewBridge.deskLine = analyzer.getDeskLine();
         audio = new AudioPlayer(this);
+        emotion = new EmotionDetector(audio);
         samples = new SampleSaver(this);
         camThread = new HandlerThread("cam");
         camThread.start();
@@ -352,7 +354,7 @@ public class CamService extends Service implements Camera.PreviewCallback {
         }
         if (now - lastVoiceStart < 3000) return;
         try {
-            voice = new VoiceDetector(analyzer);
+            voice = new VoiceDetector(analyzer, emotion);
             voice.start();
             lastVoiceStart = now;
             Log.i(TAG, "voice detector started (on demand)");

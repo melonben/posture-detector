@@ -263,9 +263,17 @@ public class MainActivity extends Activity {
         } else {
             line1 = zh(st) + "  " + PostureState.message;
         }
-        String voice = PostureState.db > -34f ? "有人说话" : "安静";
-        status.setText(String.format("%s\n头 %.0f°  低头 %s  离桌 %s  臂距 %s  %s %.0fdB",
-                line1, PostureState.head, pitch, dist, lean, voice, PostureState.db));
+        String voice;
+        if (PostureState.loud) {
+            voice = "大声";
+        } else if (PostureState.db > -34f) {
+            voice = "有人说话";
+        } else {
+            voice = "安静";
+        }
+        status.setText(String.format("%s\n头 %.0f°  低头 %s  离桌 %s  臂距 %s  %s %.0fdB(阈值%.0f)  情绪%d",
+                line1, PostureState.head, pitch, dist, lean, voice,
+                PostureState.db, PostureState.loudThreshold, PostureState.emotionAlerts));
 
         int bg;
         if ("GOOD".equals(st)) bg = 0xCC1B5E20;

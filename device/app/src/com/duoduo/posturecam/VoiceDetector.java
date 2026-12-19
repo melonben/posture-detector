@@ -19,13 +19,15 @@ public class VoiceDetector extends Thread {
     private static final int NFFT = 512;
 
     private final PostureAnalyzer analyzer;
+    private final EmotionDetector emotion;
     private volatile boolean running = true;
     private static volatile boolean active = false;
     private AudioRecord rec;
 
-    public VoiceDetector(PostureAnalyzer a) {
+    public VoiceDetector(PostureAnalyzer a, EmotionDetector e) {
         super("voice");
         analyzer = a;
+        emotion = e;
     }
 
     @SuppressLint("MissingPermission")
@@ -68,6 +70,7 @@ public class VoiceDetector extends Thread {
             if (voice) voiced++;
             PostureState.db = (float) db;
             long now = SystemClock.elapsedRealtime();
+            if (emotion != null) emotion.onFrame((float) db, now);
             if (now - lastLog > 3000) {
                 lastLog = now;
                 Log.i(TAG, String.format(java.util.Locale.US,

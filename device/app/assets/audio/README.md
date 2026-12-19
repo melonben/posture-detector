@@ -13,9 +13,24 @@ bash device/app/build.sh          # 重新打包
 adb install -g -r device/app/posturecam.apk
 ```
 
+### 妈妈的情绪提醒录音
+
+把录音转成同样格式，命名为 `emotion_mom.wav` 放到本目录即可（App 会自动优先用它，找不到再用 `emotion.wav`）：
+
+```bash
+ffmpeg -i 妈妈录音.m4a -af "highpass=f=80,lowpass=f=7500,loudnorm=I=-16:LRA=7:TP=-1.5" \
+  -ar 16000 -ac 1 -c:a pcm_s16le emotion_mom.wav
+cp emotion_mom.wav device/app/assets/audio/
+bash device/app/build.sh && adb install -g -r device/app/posturecam.apk
+```
+
+建议文案：「爸爸，注意一下情绪，跟孩子好好说话。」（2–4 秒）。
+
 | 文件 | 用途 |
 |---|---|
 | `kid.wav` | 头前倾/低头/贴桌 等姿势提醒（孩子录音，约 3 秒） |
 | `head_up.wav` `sit_up.wav` `too_close.wav` | 生成的兜底音（Tingting） |
 | `stand_up.wav` | 久坐提醒 |
 | `praise.wav` | 鼓励 |
+| `emotion.wav` | **情绪提醒**（默认合成音：「爸爸，注意一下情绪，跟孩子好好说话」）；检测到持续大声时播放 |
+| `emotion_mom.wav` | **可选**：妈妈本人录的提醒（优先于 `emotion.wav`；不入库） |

@@ -6,6 +6,8 @@ device/app/*.apk.idsig
 device/app/keys/
 # 孩子录音：隐私，不入库（见 assets/audio/README.md）
 device/app/assets/audio/kid.wav
+# 家长/妈妈本人的情绪提醒录音：隐私，不入库（见 assets/audio/README.md）
+device/app/assets/audio/emotion_mom.wav
 device/bench/
 
 # 设备抓下来的调试/样本（含孩子画面，切勿提交）

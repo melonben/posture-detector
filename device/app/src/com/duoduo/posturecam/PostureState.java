@@ -9,6 +9,11 @@ public class PostureState {
     public static volatile float dist = 0f;    // 头到桌面基准线的距离（归一化）
     public static volatile float conf = 0f;
     public static volatile float db = -120f;   // 麦克风能量
+    public static volatile boolean loud = false;      // 当前是否持续大声
+    public static volatile float loudThreshold = -18f; // 当前大声阈值（随底噪自适应）
+    public static volatile int emotionAlerts = 0;      // 情绪提醒次数
+    public static volatile long emotionAt = 0L;        // 上次情绪提醒时间（墙钟）
+    public static volatile float lastEmotionDb = 0f;   // 触发时的 dB
     public static volatile float lean = 0f;
     public static volatile float noseDy = 0f;
     public static volatile float wristDy = 0f;

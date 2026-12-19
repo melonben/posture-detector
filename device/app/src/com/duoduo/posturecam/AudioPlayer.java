@@ -6,6 +6,7 @@ import android.os.PowerManager;
 import android.media.AudioManager;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.media.SoundPool;
 import android.util.Log;
 
@@ -22,6 +23,8 @@ public class AudioPlayer {
     private final Map<String, Integer> ids = new HashMap<>();
     private final Set<Integer> loaded = new HashSet<>();
     private final Handler main = new Handler(Looper.getMainLooper());
+    /** 播报期间（含尾音）屏蔽麦克风大声检测，避免把自己的声音当成有人在吼。 */
+    private volatile long guardUntil = 0L;
 
     public AudioPlayer(Context ctx) {
         pool = new SoundPool.Builder().setMaxStreams(1).build();
@@ -51,7 +54,7 @@ public class AudioPlayer {
         } catch (Throwable t) {
             Log.e(TAG, "unmute fail", t);
         }
-        String[] names = {"head_up", "sit_up", "too_close", "stand_up", "praise", "kid"};
+        String[] names = {"head_up", "sit_up", "too_close", "stand_up", "praise", "kid", "emotion"};
         for (String n : names) {
             try {
                 AssetFileDescriptor afd = ctx.getAssets().openFd("audio/" + n + ".wav");
@@ -62,6 +65,16 @@ public class AudioPlayer {
             } catch (Exception e) {
                 Log.e(TAG, "load audio " + n, e);
             }
+        }
+        // 可选：妈妈本人的录音（优先于合成音），文件放在 assets/audio/emotion_mom.wav
+        try {
+            AssetFileDescriptor afd = ctx.getAssets().openFd("audio/emotion_mom.wav");
+            int id = pool.load(afd, 1);
+            ids.put("emotion_mom", id);
+            afd.close();
+            Log.i(TAG, "audio emotion_mom id=" + id);
+        } catch (Exception e) {
+            Log.i(TAG, "audio emotion_mom not present, use emotion.wav");
         }
     }
 
@@ -89,6 +102,9 @@ public class AudioPlayer {
         if ("head_up".equals(name) || "sit_up".equals(name) || "too_close".equals(name)) {
             if (ids.containsKey("kid")) target = "kid";
         }
+        if ("emotion".equals(name) && ids.containsKey("emotion_mom")) {
+            target = "emotion_mom";
+        }
         Integer id = ids.get(target);
         if (id == null) {
             Log.e(TAG, "audio missing " + target);
@@ -104,10 +120,16 @@ public class AudioPlayer {
             return;
         }
         int streamId = pool.play(id, 0.9f, 0.9f, 1, 0, 1.0f);
+        if (streamId != 0) guardUntil = SystemClock.elapsedRealtime() + 5000L;
         Log.i(TAG, "play " + target + " (request " + name + ") stream=" + streamId);
         if (streamId == 0 && attempt < 3) {
             main.postDelayed(() -> playAttempt(name, attempt + 1), 400);
         }
+    }
+
+    /** 播报中（含尾音），麦克风侧应忽略声音。 */
+    public boolean isGuarded(long now) {
+        return now < guardUntil;
     }
 
     public void release() {
