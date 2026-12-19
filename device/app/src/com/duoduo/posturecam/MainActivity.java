@@ -133,6 +133,21 @@ public class MainActivity extends Activity {
         bar.addView(calBtn, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
+        Button emoBtn = new Button(this);
+        emoBtn.setText("情绪校准");
+        emoBtn.setTextSize(13);
+        emoBtn.setMinWidth(dp(96));
+        emoBtn.setOnClickListener(v -> {
+            deskMode = false;
+            firstTap = null;
+            PreviewBridge.tempPoint = null;
+            CamService.calibrateEmotion(this);
+            hint.setText("情绪校准（1/2）：请保持安静 3 秒");
+            overlay.invalidate();
+        });
+        bar.addView(emoBtn, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
         setContentView(root);
         loadDeskLine();
 
@@ -243,6 +258,12 @@ public class MainActivity extends Activity {
             lastSeq = seq;
             image.setImageBitmap(PreviewBridge.bitmap);
             overlay.invalidate();
+        }
+
+        String ec = PostureState.emotionCalib;
+        if (ec != null && !ec.isEmpty() && PostureState.emotionCalibMsg != null
+                && !PostureState.emotionCalibMsg.isEmpty()) {
+            hint.setText(PostureState.emotionCalibMsg);
         }
 
         String st = PostureState.state;

@@ -34,6 +34,7 @@ public class CamService extends Service implements Camera.PreviewCallback {
     public static final String ACTION_FORCE_IDLE = "com.duoduo.posturecam.FORCE_IDLE";
     public static final String ACTION_FORCE_WAKE = "com.duoduo.posturecam.FORCE_WAKE";
     public static final String ACTION_TEST_AUDIO = "com.duoduo.posturecam.TEST_AUDIO";
+    public static final String ACTION_EMOTION_CAL = "com.duoduo.posturecam.EMOTION_CAL";
     private static final String CHANNEL = "posture";
     private static final long IDLE_MS = 15000L;
     private static final long SCREEN_ON_MS = 15000L;
@@ -89,6 +90,12 @@ public class CamService extends Service implements Camera.PreviewCallback {
         c.startService(i);
     }
 
+    public static void calibrateEmotion(Context c) {
+        Intent i = new Intent(c, CamService.class);
+        i.setAction(ACTION_EMOTION_CAL);
+        c.startService(i);
+    }
+
     public static void testAudio(Context c) {
         Intent i = new Intent(c, CamService.class);
         i.setAction(ACTION_TEST_AUDIO);
@@ -129,7 +136,7 @@ public class CamService extends Service implements Camera.PreviewCallback {
         analyzer = new PostureAnalyzer(this);
         PreviewBridge.deskLine = analyzer.getDeskLine();
         audio = new AudioPlayer(this);
-        emotion = new EmotionDetector(audio);
+        emotion = new EmotionDetector(this, audio);
         samples = new SampleSaver(this);
         camThread = new HandlerThread("cam");
         camThread.start();
@@ -148,6 +155,8 @@ public class CamService extends Service implements Camera.PreviewCallback {
                 Log.i(TAG, "calibrate requested");
             } else if (ACTION_FORCE_IDLE.equals(intent.getAction())) {
                 enterIdle();
+            } else if (ACTION_EMOTION_CAL.equals(intent.getAction())) {
+                if (emotion != null) emotion.startCalibration();
             } else if (ACTION_TEST_AUDIO.equals(intent.getAction())) {
                 audio.play("head_up");
             } else if (ACTION_FORCE_WAKE.equals(intent.getAction())) {

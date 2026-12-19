@@ -14,6 +14,9 @@ public class PostureState {
     public static volatile int emotionAlerts = 0;      // 情绪提醒次数
     public static volatile long emotionAt = 0L;        // 上次情绪提醒时间（墙钟）
     public static volatile float lastEmotionDb = 0f;   // 触发时的 dB
+    /** 情绪音量校准状态：""（空闲）/ quiet / loud / done / fail */
+    public static volatile String emotionCalib = "";
+    public static volatile String emotionCalibMsg = "";
     public static volatile float lean = 0f;
     public static volatile float noseDy = 0f;
     public static volatile float wristDy = 0f;
