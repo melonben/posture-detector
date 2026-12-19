@@ -15,7 +15,7 @@ import java.util.Locale;
  * - 支持现场校准：先安静 3 s 测环境底噪，再大声说 4 s 测“大声”的音量，
  *   阈值取“大声实测值 - 4 dB”，并保证高于环境底噪 8 dB。
  * - 持续 1.5 s 才提醒，避免关门/拍桌子/一句短促的惊呼误触发。
- * - 60 s 冷却，避免连续唠叨。
+ * - 20 s 冷却：持续大声时每 20 s 提醒一次，避免连续唠叨。
  * - 设备自己的播报（坐姿/情绪提醒）会进入麦克风，播报期间及尾音内不检测。
  * - 数据只在内存里做统计，不录音、不落盘。
  */
@@ -30,7 +30,7 @@ public class EmotionDetector {
     /** 连续大声累计 1.5 s 才触发。 */
     private static final long SUSTAIN_MS = 1500L;
     /** 同一轮提醒之间的冷却。 */
-    private static final long COOLDOWN_MS = 60000L;
+    private static final long COOLDOWN_MS = 20000L;
     private static final float FRAME_MS = 32f;
 
     // ---- 现场校准 ----
