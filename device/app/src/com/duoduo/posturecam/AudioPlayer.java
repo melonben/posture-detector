@@ -10,10 +10,13 @@ import android.os.SystemClock;
 import android.media.SoundPool;
 import android.util.Log;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
 public class AudioPlayer {
     private static final String TAG = "PostureCam";
@@ -22,6 +25,10 @@ public class AudioPlayer {
     private final PowerManager.WakeLock cpuWake;
     private final Map<String, Integer> ids = new HashMap<>();
     private final Set<Integer> loaded = new HashSet<>();
+    /** 妈妈录的几条提醒，每次随机播一条。 */
+    private final List<String> momKeys = new ArrayList<>();
+    private final Random rnd = new Random();
+    private int lastMomIdx = -1;
     private final Handler main = new Handler(Looper.getMainLooper());
     /** 播报期间（含尾音）屏蔽麦克风大声检测，避免把自己的声音当成有人在吼。 */
     private volatile long guardUntil = 0L;
@@ -66,16 +73,23 @@ public class AudioPlayer {
                 Log.e(TAG, "load audio " + n, e);
             }
         }
-        // 可选：妈妈本人的录音（优先于合成音），文件放在 assets/audio/emotion_mom.wav
-        try {
-            AssetFileDescriptor afd = ctx.getAssets().openFd("audio/emotion_mom.wav");
-            int id = pool.load(afd, 1);
-            ids.put("emotion_mom", id);
-            afd.close();
-            Log.i(TAG, "audio emotion_mom id=" + id);
-        } catch (Exception e) {
-            Log.i(TAG, "audio emotion_mom not present, use emotion.wav");
+        // 可选：妈妈本人的录音（优先于合成音）
+        //   支持 emotion_mom1.wav / emotion_mom2.wav / emotion_mom3.wav，每次随机播一条；
+        //   也兼容旧的单个 emotion_mom.wav。
+        String[] momNames = {"emotion_mom1", "emotion_mom2", "emotion_mom3", "emotion_mom"};
+        for (String n : momNames) {
+            try {
+                AssetFileDescriptor afd = ctx.getAssets().openFd("audio/" + n + ".wav");
+                int id = pool.load(afd, 1);
+                ids.put(n, id);
+                momKeys.add(n);
+                afd.close();
+                Log.i(TAG, "audio " + n + " id=" + id);
+            } catch (Exception ignored) {
+                // 文件不存在：跳过
+            }
         }
+        Log.i(TAG, "audio mom recordings=" + momKeys.size());
     }
 
     private void ensureAudio() {
@@ -102,8 +116,17 @@ public class AudioPlayer {
         if ("head_up".equals(name) || "sit_up".equals(name) || "too_close".equals(name)) {
             if (ids.containsKey("kid")) target = "kid";
         }
-        if ("emotion".equals(name) && ids.containsKey("emotion_mom")) {
-            target = "emotion_mom";
+        if ("emotion".equals(name) && !momKeys.isEmpty()) {
+            int idx;
+            if (momKeys.size() == 1) {
+                idx = 0;
+            } else {
+                do {
+                    idx = rnd.nextInt(momKeys.size());
+                } while (idx == lastMomIdx);
+            }
+            lastMomIdx = idx;
+            target = momKeys.get(idx);
         }
         Integer id = ids.get(target);
         if (id == null) {
